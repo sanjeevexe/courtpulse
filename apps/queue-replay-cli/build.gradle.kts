@@ -1,13 +1,13 @@
 plugins {
     application
-    id("org.springframework.boot") version "4.1.1"
+    id("org.springframework.boot") version "4.2.0"
 }
 
 description = "Bounded PostgreSQL outbox to SQS FIFO replay demonstration"
 
 dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.1.1"))
-    implementation(platform("software.amazon.awssdk:bom:2.55.6"))
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
+    implementation(platform("software.amazon.awssdk:bom:2.60.4"))
     implementation(project(":modules:messaging"))
     implementation(project(":modules:observability"))
     implementation(project(":modules:testkit"))
@@ -24,7 +24,7 @@ dependencies {
     implementation("software.amazon.awssdk:url-connection-client")
     // Real-game replay datasets are published as .tar.xz archives.
     implementation("org.apache.commons:commons-compress:1.28.0")
-    implementation("org.tukaani:xz:1.12")
+    implementation("org.tukaani:xz:1.13")
     runtimeOnly("org.postgresql:postgresql")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
